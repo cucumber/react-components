@@ -161,8 +161,7 @@ export declare type CustomisedComponent<
 >
 
 export declare type Customised<Props, Classes = Record<string, string>> =
-  | CustomisedComponent<Props, Classes>
-  | Partial<Classes>
+  CustomisedComponent<Props, Classes> | Partial<Classes>
 
 export interface CustomRenderingSupport {
   Anchor?: Customised<AnchorProps, AnchorClasses>
