@@ -26,10 +26,7 @@ export interface ErrorSearchResult {
 }
 
 export type SearchResult =
-  | SuccessSearchResult
-  | NoopSearchResult
-  | WaitingSearchResult
-  | ErrorSearchResult
+  SuccessSearchResult | NoopSearchResult | WaitingSearchResult | ErrorSearchResult
 
 /**
  * Creates and populates a search index from the loaded Gherkin documents, runs the current search
