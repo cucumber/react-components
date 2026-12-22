@@ -17,4 +17,18 @@ describe('formatExecutionDistance', () => {
       expect(formatExecutionDistance(startDate, referenceDate)).to.eq(text)
     })
   }
+
+  it('returns undefined for zero, null, undefined, and invalid dates', () => {
+    const referenceDate = new Date(1639756696000)
+    expect(formatExecutionDistance(new Date(0), referenceDate)).to.eq(undefined)
+    expect(formatExecutionDistance(new Date(-1000), referenceDate)).to.eq(undefined)
+    expect(formatExecutionDistance(new Date(Number.NaN), referenceDate)).to.eq(undefined)
+    expect(formatExecutionDistance(new Date('invalid'), referenceDate)).to.eq(undefined)
+    expect(formatExecutionDistance(new Date(Number.POSITIVE_INFINITY), referenceDate)).to.eq(
+      undefined
+    )
+    expect(formatExecutionDistance(null as unknown as Date, referenceDate)).to.eq(undefined)
+    expect(formatExecutionDistance(undefined as unknown as Date, referenceDate)).to.eq(undefined)
+    expect(formatExecutionDistance(startDate, new Date(Number.NaN))).to.eq(undefined)
+  })
 })

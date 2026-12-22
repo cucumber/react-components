@@ -1,4 +1,4 @@
-import { type Product, TestStepResultStatus, TimeConversion } from '@cucumber/messages'
+import { type Product, TestStepResultStatus } from '@cucumber/messages'
 import { faCodeBranch, faStopwatch, faTag } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import type { FC } from 'react'
@@ -9,6 +9,7 @@ import { formatPassedQuantity } from '../../formatPassedQuantity.js'
 import { formatStatusRate } from '../../formatStatusRate.js'
 import { useQueries } from '../../hooks/index.js'
 import { useResultStatistics } from '../../hooks/useResultStatistics.js'
+import { parseTimestamp } from '../../parseTimestamp.js'
 import { CICommitLink } from './CICommitLink.js'
 import { CIJobLink } from './CIJobLink.js'
 import { CopyButton } from './CopyButton.js'
@@ -27,12 +28,11 @@ export const ExecutionSummary: FC = () => {
   const meta = cucumberQuery.findMeta()
   const { scenarioCountByStatus, totalScenarioCount } = useResultStatistics()
 
-  const startDate = testRunStarted?.timestamp
-    ? new Date(TimeConversion.timestampToMillisecondsSinceEpoch(testRunStarted.timestamp))
-    : undefined
-  const finishDate = testRunFinished?.timestamp
-    ? new Date(TimeConversion.timestampToMillisecondsSinceEpoch(testRunFinished.timestamp))
-    : undefined
+  const startDate = parseTimestamp(testRunStarted?.timestamp)
+  const finishDate = parseTimestamp(testRunFinished?.timestamp)
+  const executionDistance = startDate ? formatExecutionDistance(startDate) : undefined
+  const executionDuration =
+    startDate && finishDate ? formatExecutionDuration(startDate, finishDate) : undefined
 
   return (
     <>
@@ -72,18 +72,18 @@ export const ExecutionSummary: FC = () => {
             </span>
           </HeaderSubItem>
         </HeaderItem>
-        {startDate && (
+        {startDate && executionDistance && (
           <HeaderItem testId="cucumber.summary.timing">
             <HeaderSubItem>
               <FontAwesomeIcon aria-hidden="true" style={{ opacity: 0.75 }} icon={faStopwatch} />
               <span>
                 <time title={startDate.toString()} dateTime={startDate.toISOString()}>
-                  {formatExecutionDistance(startDate)}
+                  {executionDistance}
                 </time>
-                {finishDate && (
+                {executionDuration && (
                   <>
                     <em className={styles.conjunction}> in </em>
-                    <span>{formatExecutionDuration(startDate, finishDate)}</span>
+                    <span>{executionDuration}</span>
                   </>
                 )}
               </span>
