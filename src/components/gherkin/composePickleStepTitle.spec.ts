@@ -11,7 +11,9 @@ function listOf(...groups: Array<{ start?: number; value?: string }>): StepMatch
 // participate in the match have no start or value, as in a real message
 function matchOf(pattern: RegExp, text: string): StepMatchArgumentsList[] {
   const match = new RegExp(pattern, 'd').exec(text)
-  if (!match?.indices) throw new Error(`${pattern} does not match "${text}"`)
+  if (!match?.indices) {
+    throw new Error(`${pattern} does not match "${text}"`)
+  }
   return listOf(
     ...match.slice(1).map((value, index) => ({
       start: match.indices?.[index + 1]?.[0],
