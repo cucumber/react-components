@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+### Fixed
+- Fix step text being duplicated when optional capture groups don't match ([#597](https://github.com/cucumber/react-components/pull/597))
 
 ## [24.5.2] - 2026-11-27
 

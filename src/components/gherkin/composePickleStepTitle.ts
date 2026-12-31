@@ -15,20 +15,23 @@ export function composePickleStepTitle(
     let plain: string
     const fragments: TitleFragment[] = []
     for (const argument of stepMatchArguments) {
-      plain = text.slice(offset, argument.group.start)
+      const start = argument.group.start
+      if (start === undefined) {
+        // optional group that didn't participate in the match
+        continue
+      }
+      plain = text.slice(offset, start)
       if (plain.length > 0) {
         fragments.push({ value: plain })
       }
-      const arg = argument.group.value
-      if (arg) {
-        if (arg.length > 0) {
-          fragments.push({
-            value: arg,
-            parameterTypeName: argument.parameterTypeName || 'anonymous',
-          })
-        }
-        offset += plain.length + arg.length
+      const arg = argument.group.value ?? ''
+      if (arg.length > 0) {
+        fragments.push({
+          value: arg,
+          parameterTypeName: argument.parameterTypeName || 'anonymous',
+        })
       }
+      offset = start + arg.length
     }
     plain = text.slice(offset)
     if (plain.length > 0) {
